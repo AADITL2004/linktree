@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aadit's link tree</title>
-<meta name="claude:search" content="A link-in-bio page for a designer and researcher. Links sit in five full-width colour sections shaped like tabbed folders: things to play with, design, research, personal and contact. Every link has a title, a line on what it is and where it opens. Bold flat colour, large type, simple geometric icons, and a bee that flies a loop when tapped. Also: link tree, linktree, bio links, portfolio links.">
+<meta name="claude:search" content="A link-in-bio page for a designer and researcher. Links sit in five full-width colour sections shaped like tabbed folders: things to play with, design, research, personal and contact. All five folders are stacked at the top, and tapping one jumps to it. Every link has a title, a line on what it is and where it opens. Bold flat colour, large type, simple geometric icons, and a bee that flies a loop when tapped. Also: link tree, linktree, bio links, portfolio links.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6d32b">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +22,12 @@ a{color:inherit;text-decoration:none}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-st
 <body>
 
 <style>
-header{padding:28px 0 118px}
-header .in{display:grid;gap:10px}
-h1{font-size:clamp(58px,17.5vw,132px);line-height:.88;letter-spacing:-.055em;font-weight:700}
-header p{font-size:19px;line-height:1.35;max-width:21em;margin-top:14px}
-#bee{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:block;width:100%;max-width:400px;margin:2px auto 0}
+header{padding:24px 0 14px}
+header .in{display:grid;grid-template-columns:1fr 1fr;align-items:end;column-gap:10px}
+h1{grid-column:1/3;font-size:clamp(56px,17vw,132px);line-height:.88;letter-spacing:-.055em;font-weight:700}
+header p{grid-column:1/3;font-size:18px;line-height:1.3;max-width:21em;margin-top:12px}
+.cta{justify-self:start;align-self:end;display:flex;align-items:center;gap:10px;background:var(--k);color:#fff;border-radius:16px;padding:12px 16px;font-size:16px;font-weight:600;margin-bottom:10px}
+#bee{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:block;width:100%;max-width:220px;justify-self:end}
 #bee svg{display:block;width:100%;height:auto;overflow:visible}
 #fly{transform-box:view-box;transform-origin:200px 140px}
 .wing{transform-box:fill-box;transform-origin:50% 100%}
@@ -34,14 +35,14 @@ header p{font-size:19px;line-height:1.35;max-width:21em;margin-top:14px}
 .go .wing{animation:flap .11s linear 15 alternate}
 @keyframes flap{to{transform:scaleY(.55)}}
 @keyframes loop{0%{transform:none}25%{transform:translate(-70px,-60px) rotate(-50deg)}50%{transform:translate(0,-120px) rotate(-180deg)}75%{transform:translate(80px,-50px) rotate(-300deg)}100%{transform:rotate(-360deg)}}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--k);color:#fff;border-radius:18px;padding:17px 20px;font-size:18px;font-weight:600;margin-top:6px}
 .cta svg,.arr{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .25s}
 a:hover .arr,.cta:hover svg{transform:translate(3px,-3px)}
-@media(min-width:820px){header{padding:64px 0 170px}header .in{grid-template-columns:1.1fr 1fr;align-items:center;column-gap:40px}#bee{grid-column:2;grid-row:1/4;max-width:520px}.cta{justify-self:start;min-width:320px}header p{font-size:22px}}
+@media(min-width:820px){header{padding:34px 0 8px}header .in{grid-template-columns:1.2fr 1fr}h1,header p{grid-column:1}header p{font-size:22px}#bee{grid-column:2;grid-row:1/4;max-width:350px}.cta{margin-top:20px;font-size:18px;padding:15px 20px}}
 </style>
-<header><div class="in">
+<header id="top"><div class="in">
 <h1>Aadit Litake</h1>
 <p>Researcher, designer and maker of small, strange websites.</p>
+<a class="cta" href="https://aaditlitake.com/"><span>Portfolio</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10"/></svg></a>
 <button id="bee" aria-label="Make the bee fly"><svg viewBox="0 0 400 270" aria-hidden="true">
 <path d="M6 214C60 262 118 252 122 214S74 176 74 212s52 44 92-8" fill="none" stroke="#16130f" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
 <g id="fly"><g transform="rotate(-14 230 160)">
@@ -52,8 +53,36 @@ a:hover .arr,.cta:hover svg{transform:translate(3px,-3px)}
 <circle cx="304" cy="156" r="13" fill="#fff"/><circle cx="308" cy="156" r="6" fill="#16130f"/>
 <path d="M300 114c2-26 14-36 28-38M322 122c8-20 20-26 34-24" fill="none" stroke="#16130f" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="75" r="6" fill="#16130f"/><circle cx="358" cy="98" r="6" fill="#16130f"/>
 </g></g></svg></button>
-<a class="cta" href="https://aaditlitake.com/"><span>See my full portfolio</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10"/></svg></a>
 </div></header>
+
+<style>
+/* the colours of the five groups, used by the folders up top, the small tabs and the sections */
+.play{--bg:#f8b7c9;--fg:#16130f;--x:0}
+.design{--bg:#2742e6;--fg:#fff;--x:.25;--t:#fff;--g:#2742e6;--a:#f6d32b}
+.research{--bg:#f4f2ec;--fg:#16130f;--x:.5;--t:#16130f;--g:#f4f2ec;--a:#f6d32b}
+.personal{--bg:#f45a33;--fg:#16130f;--x:.75;--t:#16130f;--g:#f45a33;--a:#ffd6c6}
+.hello{--bg:#16130f;--fg:#fff;--x:1;--t:#f6d32b;--g:#16130f;--a:#fff}
+/* the drawer: every folder, stacked, with its tab showing */
+#drawer a{position:relative;display:block;padding-top:54px;color:var(--fg);margin-bottom:-78px;filter:drop-shadow(0 -2px 5px #0000001f);transition:transform .22s;pointer-events:none}
+#drawer a>*{pointer-events:auto}
+#drawer li:last-child a{margin-bottom:0}
+#drawer a:hover,#drawer a:focus-visible{transform:translateY(-8px)}
+#drawer a:active{transform:translateY(-14px)}
+#drawer .tb{position:absolute;top:0;left:34px;right:34px;height:55px;pointer-events:none}
+#drawer .tb b{pointer-events:auto;position:relative;display:flex;gap:7px;width:max-content;height:55px;left:calc(var(--x)*100%);transform:translateX(calc(var(--x)*-100%));background:var(--bg);border-radius:16px 16px 0 0;padding:13px 18px 0;font-size:32px;line-height:1;letter-spacing:-.045em;font-weight:700}
+#drawer .tb b::before,#drawer .tb b::after{content:"";position:absolute;bottom:0;width:14px;height:14px;background:radial-gradient(circle at 0 0,transparent 13.5px,var(--bg) 14px)}
+#drawer .tb b::before{right:calc(100% - .6px)}#drawer .tb b::after{left:calc(100% - .6px);transform:scaleX(-1)}
+#drawer .bd{display:block;background:var(--bg);height:94px}
+#drawer li:last-child .bd{height:160px}
+@media(min-width:820px){#drawer a{padding-top:62px;margin-bottom:-106px}#drawer .tb{left:max(36px,calc(50% - 580px));right:max(36px,calc(50% - 580px));height:63px}#drawer .tb b{height:63px;font-size:42px;padding:12px 26px 0;border-radius:20px 20px 0 0}#drawer .bd{height:126px}#drawer li:last-child .bd{height:210px}}
+</style>
+<nav id="drawer" aria-label="All groups"><ul>
+<li><a class="play" href="#play"><span class="tb"><b>Play</b></span><span class="bd"></span></a></li>
+<li><a class="design" href="#design"><span class="tb"><b>Design</b></span><span class="bd"></span></a></li>
+<li><a class="research" href="#research"><span class="tb"><b>Research</b></span><span class="bd"></span></a></li>
+<li><a class="personal" href="#personal"><span class="tb"><b>Personal</b></span><span class="bd"></span></a></li>
+<li><a class="hello" href="#hello"><span class="tb"><b>Hello</b></span><span class="bd"></span></a></li>
+</ul></nav>
 
 <style>
 /* each group is a folder: a full-width field of its own colour, with a tab that sticks up into the one before */
@@ -62,14 +91,9 @@ section:last-of-type{padding-bottom:130px}
 .tab{position:absolute;left:36px;right:36px;bottom:calc(100% - 1px);pointer-events:none}
 .tab h2{position:relative;width:max-content;left:calc(var(--x)*100%);transform:translateX(calc(var(--x)*-100%));background:var(--bg);border-radius:20px 20px 0 0;padding:15px 22px 4px;font-size:clamp(34px,9.6vw,60px);line-height:1;letter-spacing:-.045em;font-weight:700;display:flex;gap:.2em}
 .tab h2::before,.tab h2::after{content:"";position:absolute;bottom:0;width:18px;height:18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--bg) 18px)}
-.tab h2::before{right:100%}.tab h2::after{left:100%;transform:scaleX(-1)}
+.tab h2::before{right:calc(100% - .6px)}.tab h2::after{left:calc(100% - .6px);transform:scaleX(-1)}
 .tab sup{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.2}
 .lead{font-size:18px;line-height:1.35;max-width:24em;margin-bottom:22px}
-#play{--bg:#f8b7c9;--fg:#16130f;--x:0}
-#design{--bg:#2742e6;--fg:#fff;--x:.5;--t:#fff;--g:#2742e6;--a:#f6d32b}
-#research{--bg:#f4f2ec;--fg:#16130f;--x:1;--t:#16130f;--g:#f4f2ec;--a:#f6d32b}
-#personal{--bg:#f45a33;--fg:#16130f;--x:0;--t:#16130f;--g:#f45a33;--a:#ffd6c6}
-#hello{--bg:#16130f;--fg:#fff;--x:1;--t:#f6d32b;--g:#16130f;--a:#fff}
 .big{display:grid;gap:30px}
 .big a{display:block}
 .big img{display:block;width:100%;height:auto;aspect-ratio:1/.96;object-fit:cover;object-position:50% 0;border-radius:22px}
@@ -89,7 +113,7 @@ a:hover .ic{border-radius:38px}
 
 <!-- To add a link: copy one <li>, then change the address, the title, the line under it and where it opens. -->
 <main>
-<section id="play"><div class="tab"><h2>Play <sup>3</sup></h2></div><div class="in">
+<section id="play" class="play"><div class="tab"><h2>Play <sup>3</sup></h2></div><div class="in">
 <p class="lead">Small websites you can poke at. They work best on your phone.</p>
 <ul class="big">
 <li><a href="https://aaditl2004.github.io/christmas_postcard/"><img src="christmas.webp" alt="Watercolour Christmas tree in the snow under a pink sky" width="900" height="928"><div class="t"><h3>Christmas Postcard</h3><svg class="arr"><use href="#ar"/></svg></div><p>Decorate a painted tree, then turn it into a postcard to send to someone.</p><span class="to">Opens the site</span></a></li>
@@ -97,7 +121,7 @@ a:hover .ic{border-radius:38px}
 <li><a href="https://aaditl2004.github.io/thirteen_wishes/"><img src="wishes.webp" alt="Pixel-art desk with a bonfire, a cauldron, a quill and a black cat" width="900" height="928"><div class="t"><h3>Thirteen Wishes</h3><svg class="arr"><use href="#ar"/></svg></div><p>Write 13 wishes and burn one each night. The last one left is yours to make happen.</p><span class="to">Opens the site</span></a></li>
 </ul></div></section>
 
-<section id="design"><div class="tab"><h2>Design <sup>6</sup></h2></div><div class="in">
+<section id="design" class="design"><div class="tab"><h2>Design <sup>6</sup></h2></div><div class="in">
 <p class="lead">Apps, redesigns and one very old myth.</p>
 <ul class="rows">
 <li><a href="https://aaditlitake.com/garuda-and-amrita"><i class="ic" data-i="garuda"></i><div><h3>Garuda and Amrita</h3><p>The myth of how snakes got forked tongues, hand-drawn and animated for the web.</p><span class="to">Project page</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
@@ -108,7 +132,7 @@ a:hover .ic{border-radius:38px}
 <li><a href="https://www.behance.net/gallery/231621989/Groovify-A-unique-music-streaming-app-design"><i class="ic" data-i="groove"></i><div><h3>Groovify</h3><p>Music streaming rethought for dancers and how they practice.</p><span class="to">Case study on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
 </ul></div></section>
 
-<section id="research"><div class="tab"><h2>Research <sup>6</sup></h2></div><div class="in">
+<section id="research" class="research"><div class="tab"><h2>Research <sup>6</sup></h2></div><div class="in">
 <p class="lead">Studies with kids, drivers, donors and one county.</p>
 <ul class="rows">
 <li><a href="https://aaditlitake.com/kidsteam"><i class="ic" data-i="kids"></i><div><h3>KidsTeam</h3><p>Designing a reflection tool for kids, together with kids.</p><span class="to">Case study, ongoing</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
@@ -119,7 +143,7 @@ a:hover .ic{border-radius:38px}
 <li><a href="https://aaditlitake.com/substack"><i class="ic" data-i="eye"></i><div><h3>Substack Expert Review</h3><p>An accessibility check of Substack, and how to fix what it found.</p><span class="to">Case study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
 </ul></div></section>
 
-<section id="personal"><div class="tab"><h2>Personal <sup>5</sup></h2></div><div class="in">
+<section id="personal" class="personal"><div class="tab"><h2>Personal <sup>5</sup></h2></div><div class="in">
 <p class="lead">Hackathons, challenges and student work.</p>
 <ul class="rows">
 <li><a href="https://www.behance.net/gallery/219754623/CGPA-Calculator"><i class="ic" data-i="calc"></i><div><h3>CGPA Calculator</h3><p>A grade calculator and planner for college students.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
@@ -129,7 +153,7 @@ a:hover .ic{border-radius:38px}
 <li><a href="https://www.behance.net/gallery/204679331/Skincare-Brand-Website-UI"><i class="ic" data-i="drop"></i><div><h3>Skincare Store</h3><p>An online shop for a skincare brand, made at a design hackathon.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
 </ul></div></section>
 
-<section id="hello"><div class="tab"><h2>Hello</h2></div><div class="in">
+<section id="hello" class="hello"><div class="tab"><h2>Hello</h2></div><div class="in">
 <p class="lead">Come say hi, or see everything in one place.</p>
 <ul class="rows">
 <li><a href="https://aaditlitake.com/contact-me"><i class="ic" data-i="chat"></i><div><h3>Write to me</h3><p>The contact page on my site.</p></div><svg class="arr"><use href="#ar"/></svg></a></li>
@@ -139,13 +163,16 @@ a:hover .ic{border-radius:38px}
 </main>
 
 <style>
-nav{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;background:#16130f;color:#fff;border-radius:26px;padding:4px;box-shadow:0 0 0 1.5px #ffffff38,0 10px 30px #0004}
-nav a{padding:0 12px;height:44px;display:grid;place-items:center;border-radius:22px;font-size:14.5px;font-weight:600;transition:background .25s,color .25s}
-nav a.on{background:var(--c);color:var(--i,#16130f)}
-nav a:focus-visible{outline-offset:-5px}
-@media(max-width:350px){nav a{padding:0 9px;font-size:13px}}
+/* once the drawer has scrolled away, the same tabs wait at the top edge */
+#bar{position:fixed;z-index:9;top:0;left:0;right:0;background:var(--y);height:calc(50px + env(safe-area-inset-top,0px));transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}
+#bar.show{transform:none;visibility:visible}
+#bar div{display:flex;align-items:flex-end;height:100%;max-width:700px;margin:0 auto;padding:0 8px;gap:3px}
+#bar a{flex:1 1 auto;height:38px;padding:0 6px;display:grid;place-items:center;background:var(--bg);color:var(--fg);border-radius:12px 12px 0 0;font-size:14.5px;font-weight:650;letter-spacing:-.01em;transition:height .2s}
+#bar a.on{height:46px}
+#bar a:focus-visible{outline-offset:-5px}
+@media(max-width:350px){#bar a{font-size:13px;padding:0 3px}}
 </style>
-<nav aria-label="Groups"><a href="#play" style="--c:#f8b7c9">Play</a><a href="#design" style="--c:#2742e6;--i:#fff">Design</a><a href="#research" style="--c:#f4f2ec">Research</a><a href="#personal" style="--c:#f45a33">Personal</a><a href="#hello" style="--c:#f6d32b">Hello</a></nav>
+<nav id="bar" aria-label="Groups"><div><a class="play" href="#play">Play</a><a class="design" href="#design">Design</a><a class="research" href="#research">Research</a><a class="personal" href="#personal">Personal</a><a class="hello" href="#hello">Hello</a></div></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 20 20"><path d="M4 16L16 4M6 4h10v10"/></symbol></svg>
 
 <script>
@@ -178,14 +205,22 @@ for(const e of document.querySelectorAll('.ic'))e.innerHTML=`<svg viewBox="0 0 7
 const bee=document.getElementById('bee');bee.addEventListener('click',()=>{bee.classList.remove('go');void bee.offsetWidth;bee.classList.add('go')});
 bee.addEventListener('animationend',e=>{if(e.animationName==='loop')bee.classList.remove('go')});
 
-const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-const mark=()=>{const y=innerHeight*.45;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});if(scrollY+innerHeight>document.documentElement.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+const bar=document.getElementById('bar'),drawer=document.getElementById('drawer'),links=[...bar.querySelectorAll('a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const mark=()=>{bar.classList.toggle('show',drawer.getBoundingClientRect().bottom<130);const y=innerHeight*.45;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});if(scrollY+innerHeight>document.documentElement.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
 addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
 }
 </script>
 <style>
+/* every tab is the same width; the first starts at the left edge, the last ends at the right edge */
+#drawer .tb,.tab{left:0;right:0}
+#drawer .tb b,.tab h2{width:var(--w);left:calc(var(--x)*(100% - var(--w)));transform:none;justify-content:center;padding-left:0;padding-right:0}
+#drawer .tb b{--w:42%}.tab h2{--w:52%}
+#drawer .play b::before,#drawer .hello b::after,#play h2::before,#hello h2::after{display:none}
+#bar div{max-width:none;padding:0;gap:0}#bar a{flex:1 1 0;padding:0}
+@media(min-width:820px){#drawer .tb b{--w:20%;font-size:min(42px,3.4vw)}.tab h2{--w:24%;font-size:min(60px,4.3vw)}}
 .g{fill:var(--g)}.a{fill:var(--a)}.t{fill:var(--t)}.ic .st,.ic .sg,.ic .sw,.ic .sa{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.st{stroke:var(--t)}.sg,.sw{stroke:var(--g)}.sa{stroke:var(--a)}.ic .sw,.ic .sa{stroke-width:8}
-section{scroll-margin-top:70px}@media(min-width:820px){section{scroll-margin-top:100px}}
+/* a tapped group lands with its colour touching the bar, so the raised small tab becomes the folder's own tab */
+section{scroll-margin-top:calc(49px + env(safe-area-inset-top,0px))}#hello{min-height:calc(100vh - 49px);min-height:calc(100svh - 49px)}
 </style>
 </body>
 </html>
