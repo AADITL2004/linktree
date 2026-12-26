@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aadit's link tree</title>
+<meta name="claude:search" content="A link-in-bio page for a designer and researcher. Links sit in five full-width colour sections shaped like tabbed folders: things to play with, design, research, personal and contact. Every link has a title, a line on what it is and where it opens. Bold flat colour, large type, simple geometric icons, and a bee that flies a loop when tapped. Also: link tree, linktree, bio links, portfolio links.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6d32b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--k:#16130f;--y:#f6d32b}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--k);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--y);color:var(--k);font:400 16px/1.45 "Host Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+.in{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 118px}
+header .in{display:grid;gap:10px}
+h1{font-size:clamp(58px,17.5vw,132px);line-height:.88;letter-spacing:-.055em;font-weight:700}
+header p{font-size:19px;line-height:1.35;max-width:21em;margin-top:14px}
+#bee{border:0;background:none;padding:0;color:inherit;cursor:pointer;display:block;width:100%;max-width:400px;margin:2px auto 0}
+#bee svg{display:block;width:100%;height:auto;overflow:visible}
+#fly{transform-box:view-box;transform-origin:200px 140px}
+.wing{transform-box:fill-box;transform-origin:50% 100%}
+.go #fly{animation:loop 1.7s cubic-bezier(.45,.05,.4,1)}
+.go .wing{animation:flap .11s linear 15 alternate}
+@keyframes flap{to{transform:scaleY(.55)}}
+@keyframes loop{0%{transform:none}25%{transform:translate(-70px,-60px) rotate(-50deg)}50%{transform:translate(0,-120px) rotate(-180deg)}75%{transform:translate(80px,-50px) rotate(-300deg)}100%{transform:rotate(-360deg)}}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--k);color:#fff;border-radius:18px;padding:17px 20px;font-size:18px;font-weight:600;margin-top:6px}
+.cta svg,.arr{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .25s}
+a:hover .arr,.cta:hover svg{transform:translate(3px,-3px)}
+@media(min-width:820px){header{padding:64px 0 170px}header .in{grid-template-columns:1.1fr 1fr;align-items:center;column-gap:40px}#bee{grid-column:2;grid-row:1/4;max-width:520px}.cta{justify-self:start;min-width:320px}header p{font-size:22px}}
+</style>
+<header><div class="in">
+<h1>Aadit Litake</h1>
+<p>Researcher, designer and maker of small, strange websites.</p>
+<button id="bee" aria-label="Make the bee fly"><svg viewBox="0 0 400 270" aria-hidden="true">
+<path d="M6 214C60 262 118 252 122 214S74 176 74 212s52 44 92-8" fill="none" stroke="#16130f" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+<g id="fly"><g transform="rotate(-14 230 160)">
+<g transform="rotate(-30 200 126)"><ellipse class="wing" cx="200" cy="72" rx="32" ry="56" fill="#fff"/></g><g transform="rotate(8 238 126)"><ellipse class="wing" cx="238" cy="66" rx="37" ry="62" fill="#fff" opacity=".82"/></g>
+<clipPath id="b"><rect x="120" y="112" width="220" height="116" rx="58"/></clipPath>
+<path d="M104 170l26-11v22z" fill="#16130f"/>
+<g clip-path="url(#b)"><rect x="120" y="112" width="220" height="116" fill="#16130f"/><path d="M160 100h26v140h-26zM212 100h26v140h-26z" fill="#f6d32b"/></g>
+<circle cx="304" cy="156" r="13" fill="#fff"/><circle cx="308" cy="156" r="6" fill="#16130f"/>
+<path d="M300 114c2-26 14-36 28-38M322 122c8-20 20-26 34-24" fill="none" stroke="#16130f" stroke-width="5" stroke-linecap="round"/><circle cx="330" cy="75" r="6" fill="#16130f"/><circle cx="358" cy="98" r="6" fill="#16130f"/>
+</g></g></svg></button>
+<a class="cta" href="https://aaditlitake.com/"><span>See my full portfolio</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10"/></svg></a>
+</div></header>
+
+<style>
+/* each group is a folder: a full-width field of its own colour, with a tab that sticks up into the one before */
+section{position:relative;background:var(--bg);color:var(--fg);padding:26px 0 128px}
+section:last-of-type{padding-bottom:130px}
+.tab{position:absolute;left:36px;right:36px;bottom:calc(100% - 1px);pointer-events:none}
+.tab h2{position:relative;width:max-content;left:calc(var(--x)*100%);transform:translateX(calc(var(--x)*-100%));background:var(--bg);border-radius:20px 20px 0 0;padding:15px 22px 4px;font-size:clamp(34px,9.6vw,60px);line-height:1;letter-spacing:-.045em;font-weight:700;display:flex;gap:.2em}
+.tab h2::before,.tab h2::after{content:"";position:absolute;bottom:0;width:18px;height:18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--bg) 18px)}
+.tab h2::before{right:100%}.tab h2::after{left:100%;transform:scaleX(-1)}
+.tab sup{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.2}
+.lead{font-size:18px;line-height:1.35;max-width:24em;margin-bottom:22px}
+#play{--bg:#f8b7c9;--fg:#16130f;--x:0}
+#design{--bg:#2742e6;--fg:#fff;--x:.5;--t:#fff;--g:#2742e6;--a:#f6d32b}
+#research{--bg:#f4f2ec;--fg:#16130f;--x:1;--t:#16130f;--g:#f4f2ec;--a:#f6d32b}
+#personal{--bg:#f45a33;--fg:#16130f;--x:0;--t:#16130f;--g:#f45a33;--a:#ffd6c6}
+#hello{--bg:#16130f;--fg:#fff;--x:1;--t:#f6d32b;--g:#16130f;--a:#fff}
+.big{display:grid;gap:30px}
+.big a{display:block}
+.big img{display:block;width:100%;height:auto;aspect-ratio:1/.96;object-fit:cover;object-position:50% 0;border-radius:22px}
+.big .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.022em;font-weight:650}
+.big h3{font-size:27px;letter-spacing:-.03em}
+.big p{margin-top:4px;max-width:34em}
+.to{display:block;margin-top:7px;font-size:14px;font-weight:650}
+.rows li{border-top:1.5px solid color-mix(in srgb,currentColor 24%,transparent)}
+.rows a{display:grid;grid-template-columns:76px 1fr 20px;gap:16px;padding:18px 0;align-items:start}
+.rows p{margin-top:4px;font-size:15.5px;line-height:1.4}
+.ic{width:76px;height:76px;border-radius:18px;background:var(--t);display:block;transition:border-radius .3s}
+a:hover .ic{border-radius:38px}
+.rows .arr{margin-top:3px}
+@media(min-width:820px){section{padding:44px 0 190px}.lead{font-size:22px;margin-bottom:34px}.big{grid-template-columns:repeat(3,1fr);gap:26px}.rows{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}.rows a{grid-template-columns:92px 1fr 20px;gap:20px;padding:22px 0}.ic{width:92px;height:92px}.tab{left:max(36px,calc(50% - 580px));right:max(36px,calc(50% - 580px))}.tab h2{padding:20px 30px 6px}}
+</style>
+
+<!-- To add a link: copy one <li>, then change the address, the title, the line under it and where it opens. -->
+<main>
+<section id="play"><div class="tab"><h2>Play <sup>3</sup></h2></div><div class="in">
+<p class="lead">Small websites you can poke at. They work best on your phone.</p>
+<ul class="big">
+<li><a href="https://aaditl2004.github.io/christmas_postcard/"><img src="christmas.webp" alt="Watercolour Christmas tree in the snow under a pink sky" width="900" height="928"><div class="t"><h3>Christmas Postcard</h3><svg class="arr"><use href="#ar"/></svg></div><p>Decorate a painted tree, then turn it into a postcard to send to someone.</p><span class="to">Opens the site</span></a></li>
+<li><a href="https://aaditl2004.github.io/ask_mithu/"><img src="mithu.webp" alt="Hand-drawn wooden box with a green parrot behind its gate" width="900" height="928"><div class="t"><h3>Ask Mithu</h3><svg class="arr"><use href="#ar"/></svg></div><p>A street parrot picks a card and tells you your fortune for the day.</p><span class="to">Opens the site</span></a></li>
+<li><a href="https://aaditl2004.github.io/thirteen_wishes/"><img src="wishes.webp" alt="Pixel-art desk with a bonfire, a cauldron, a quill and a black cat" width="900" height="928"><div class="t"><h3>Thirteen Wishes</h3><svg class="arr"><use href="#ar"/></svg></div><p>Write 13 wishes and burn one each night. The last one left is yours to make happen.</p><span class="to">Opens the site</span></a></li>
+</ul></div></section>
+
+<section id="design"><div class="tab"><h2>Design <sup>6</sup></h2></div><div class="in">
+<p class="lead">Apps, redesigns and one very old myth.</p>
+<ul class="rows">
+<li><a href="https://aaditlitake.com/garuda-and-amrita"><i class="ic" data-i="garuda"></i><div><h3>Garuda and Amrita</h3><p>The myth of how snakes got forked tongues, hand-drawn and animated for the web.</p><span class="to">Project page</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/emotion-design"><i class="ic" data-i="notes"></i><div><h3>Little Notes on Big Feelings</h3><p>An exploration of emotional design.</p><span class="to">Design study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/cdplayers"><i class="ic" data-i="cd"></i><div><h3>Bring CD Players Back</h3><p>How the CD player changed through the years, and how it lost its place.</p><span class="to">Design study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/gmail-redesign"><i class="ic" data-i="mail"></i><div><h3>Gmail Notifications</h3><p>A redesign that makes your inbox more personal, useful and playful.</p><span class="to">Design study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/gallery/244399175/FairShare-A-UX-Case-Study"><i class="ic" data-i="share"></i><div><h3>FairShare</h3><p>A friendlier way to split expenses with other people.</p><span class="to">Case study on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/gallery/231621989/Groovify-A-unique-music-streaming-app-design"><i class="ic" data-i="groove"></i><div><h3>Groovify</h3><p>Music streaming rethought for dancers and how they practice.</p><span class="to">Case study on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+</ul></div></section>
+
+<section id="research"><div class="tab"><h2>Research <sup>6</sup></h2></div><div class="in">
+<p class="lead">Studies with kids, drivers, donors and one county.</p>
+<ul class="rows">
+<li><a href="https://aaditlitake.com/kidsteam"><i class="ic" data-i="kids"></i><div><h3>KidsTeam</h3><p>Designing a reflection tool for kids, together with kids.</p><span class="to">Case study, ongoing</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/pg-county-planning"><i class="ic" data-i="county"></i><div><h3>PG County Planning</h3><p>Finding out why people get lost on a county planning website.</p><span class="to">Case study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/caus"><i class="ic" data-i="car"></i><div><h3>CAUS</h3><p>Testing three ways to control a car’s screen, in light and heavy traffic.</p><span class="to">Case study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/ct4pwd"><i class="ic" data-i="blocks"></i><div><h3>CT4PWD</h3><p>A game-like app that teaches autistic children computational thinking.</p><span class="to">Case study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/daan"><i class="ic" data-i="daan"></i><div><h3>DAAN</h3><p>A donation app concept built on trust between donors and NGOs.</p><span class="to">Case study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://aaditlitake.com/substack"><i class="ic" data-i="eye"></i><div><h3>Substack Expert Review</h3><p>An accessibility check of Substack, and how to fix what it found.</p><span class="to">Case study</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+</ul></div></section>
+
+<section id="personal"><div class="tab"><h2>Personal <sup>5</sup></h2></div><div class="in">
+<p class="lead">Hackathons, challenges and student work.</p>
+<ul class="rows">
+<li><a href="https://www.behance.net/gallery/219754623/CGPA-Calculator"><i class="ic" data-i="calc"></i><div><h3>CGPA Calculator</h3><p>A grade calculator and planner for college students.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/gallery/207107487/Campus-Ambassador-Quark"><i class="ic" data-i="horn"></i><div><h3>Campus Ambassador</h3><p>A website for the ambassador program at Quark, the BITS Goa tech fest.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/gallery/207107777/Photo-Identification-App"><i class="ic" data-i="lens"></i><div><h3>Leather Identifier</h3><p>A research app that tells real leather from fake.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/gallery/204679827/DEVSOC-Website-Reimagined"><i class="ic" data-i="code"></i><div><h3>DEVSOC Reimagined</h3><p>A new look for the Developer Society’s website.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/gallery/204679331/Skincare-Brand-Website-UI"><i class="ic" data-i="drop"></i><div><h3>Skincare Store</h3><p>An online shop for a skincare brand, made at a design hackathon.</p><span class="to">Project on Behance</span></div><svg class="arr"><use href="#ar"/></svg></a></li>
+</ul></div></section>
+
+<section id="hello"><div class="tab"><h2>Hello</h2></div><div class="in">
+<p class="lead">Come say hi, or see everything in one place.</p>
+<ul class="rows">
+<li><a href="https://aaditlitake.com/contact-me"><i class="ic" data-i="chat"></i><div><h3>Write to me</h3><p>The contact page on my site.</p></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.linkedin.com/in/aadit-litake/"><i class="ic" data-i="link"></i><div><h3>LinkedIn</h3><p>Where I’ve worked and studied.</p></div><svg class="arr"><use href="#ar"/></svg></a></li>
+<li><a href="https://www.behance.net/aaditlitake"><i class="ic" data-i="grid"></i><div><h3>Behance</h3><p>More design work, in pictures.</p></div><svg class="arr"><use href="#ar"/></svg></a></li>
+</ul></div></section>
+</main>
+
+<style>
+nav{position:fixed;z-index:9;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;background:#16130f;color:#fff;border-radius:26px;padding:4px;box-shadow:0 0 0 1.5px #ffffff38,0 10px 30px #0004}
+nav a{padding:0 12px;height:44px;display:grid;place-items:center;border-radius:22px;font-size:14.5px;font-weight:600;transition:background .25s,color .25s}
+nav a.on{background:var(--c);color:var(--i,#16130f)}
+nav a:focus-visible{outline-offset:-5px}
+@media(max-width:350px){nav a{padding:0 9px;font-size:13px}}
+</style>
+<nav aria-label="Groups"><a href="#play" style="--c:#f8b7c9">Play</a><a href="#design" style="--c:#2742e6;--i:#fff">Design</a><a href="#research" style="--c:#f4f2ec">Research</a><a href="#personal" style="--c:#f45a33">Personal</a><a href="#hello" style="--c:#f6d32b">Hello</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ar" viewBox="0 0 20 20"><path d="M4 16L16 4M6 4h10v10"/></symbol></svg>
+
+<script>
+{
+// flat pictures for the links, on a 76 x 76 square. g = main colour, a = accent
+const c=(x,y,r,f='g')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${f}"/>`,p=(d,f='g')=>`<path d="${d}" class="${f}"/>`,b=(x,y,w,h,r=0,f='g')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${f}"/>`;
+const I={
+garuda:p('M38 58C18 56 10 40 10 18c14 2 24 10 28 24C42 28 52 20 66 18c0 22-8 38-28 40z')+p('M38 24l7 10-7 34-7-34z','a')+c(38,21,7,'a'),
+notes:b(14,14,48,48,10)+p('M48 62h4a10 10 0 0 0 10-10v-4H48z','a')+c(30,33,3.5,'t')+c(46,33,3.5,'t')+p('M28 42c4 7 16 7 20 0','st'),
+cd:c(38,38,27)+p('M38 38L62 25a27 27 0 0 1 2 21zM38 38L14 51a27 27 0 0 1-2-21z','a')+c(38,38,9,'t')+c(38,38,3.5),
+mail:b(11,21,48,36,6)+p('M14 25l21 17 21-17','st')+c(58,21,10,'a'),
+share:p('M36 40V13a27 27 0 1 0 27 27z')+p('M43 33V10a23 23 0 0 1 23 23z','a'),
+groove:p('M12 52a26 26 0 0 1 52 0h-11a15 15 0 0 0-30 0z')+c(38,52,9,'a')+c(38,17,6,'a'),
+kids:c(25,28,13)+c(53,34,10,'a')+c(33,55,9)+p('M35 36l10 4M40 50l8-8','sg'),
+county:p('M38 12c13 0 21 9 21 21 0 14-21 31-21 31S17 47 17 33c0-12 8-21 21-21z')+p('M32 29c0-9 13-8 13 0 0 5-7 5-7 10','st')+c(38,46,2.6,'t'),
+car:p('M38 11a27 27 0 1 0 0 54 27 27 0 0 0 0-54zm0 9a18 18 0 0 1 17 13H21a18 18 0 0 1 17-13zM20 41h11l3 15A18 18 0 0 1 20 41zm22 15l3-15h11a18 18 0 0 1-14 15z')+c(38,39,6,'a'),
+blocks:b(13,13,23,23,4)+c(51.5,24.5,11.5,'a')+p('M24.5 40L37 63H12z','a')+b(40,40,23,23,4),
+daan:p('M12 40h52a26 26 0 0 1-52 0z')+p('M38 34c-9-6-13-10-13-15 0-8 10-9 13-2 3-7 13-6 13 2 0 5-4 9-13 15z','a'),
+eye:p('M8 38c8-13 18-19 30-19s22 6 30 19c-8 13-18 19-30 19S16 51 8 38z')+c(38,38,12,'t')+c(38,38,6,'a'),
+calc:b(17,11,42,54,8)+b(24,18,28,12,3,'a')+[28,38,48].map(x=>c(x,41,3.6,'t')+c(x,53,3.6,'t')).join(''),
+horn:p('M12 31h13l27-15v44L25 45H12z')+p('M20 48h10l4 15H24z')+p('M58 29a10 10 0 0 1 0 18z','a'),
+lens:c(33,33,22)+c(33,33,13,'t')+p('M49 49l14 14','sw')+p('M33 24a9 9 0 0 1 9 9H33z','a'),
+code:p('M28 22L12 38l16 16M48 22l16 16-16 16','sw')+p('M43 17L33 59','sa'),
+drop:p('M38 9c11 15 19 24 19 36a19 19 0 0 1-38 0C19 33 27 24 38 9z')+p('M38 55a10 10 0 0 0 10-10h-10z','a'),
+chat:p('M14 14h48a5 5 0 0 1 5 5v28a5 5 0 0 1-5 5H36L22 65V52h-8a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z')+c(26,33,4,'a')+c(38,33,4,'a')+c(50,33,4,'a'),
+link:c(27,38,17)+c(49,38,17,'a')+p('M38 25a17 17 0 0 1 0 26 17 17 0 0 1 0-26z','t'),
+grid:b(13,13,28,50,5)+b(45,13,18,22,5,'a')+b(45,39,18,24,5)};
+for(const e of document.querySelectorAll('.ic'))e.innerHTML=`<svg viewBox="0 0 76 76" aria-hidden="true">${I[e.dataset.i]||I.grid}</svg>`;
+
+const bee=document.getElementById('bee');bee.addEventListener('click',()=>{bee.classList.remove('go');void bee.offsetWidth;bee.classList.add('go')});
+bee.addEventListener('animationend',e=>{if(e.animationName==='loop')bee.classList.remove('go')});
+
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const mark=()=>{const y=innerHeight*.45;let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});if(scrollY+innerHeight>document.documentElement.scrollHeight-4)k=secs.length-1;links.forEach((a,i)=>{a.classList.toggle('on',i===k);i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+}
+</script>
+<style>
+.g{fill:var(--g)}.a{fill:var(--a)}.t{fill:var(--t)}.ic .st,.ic .sg,.ic .sw,.ic .sa{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.st{stroke:var(--t)}.sg,.sw{stroke:var(--g)}.sa{stroke:var(--a)}.ic .sw,.ic .sa{stroke-width:8}
+section{scroll-margin-top:70px}@media(min-width:820px){section{scroll-margin-top:100px}}
+</style>
+</body>
+</html>
